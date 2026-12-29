@@ -24,11 +24,8 @@ import { readFileSync, realpathSync } from "node:fs";
 import { constants as osConstants } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-
 export const APP_ENV_REL_PATH = ".grok/app-env.json";
-
 const VITE_PREFIX = "VITE_";
-
 /**
  * Parse an app-env document, keeping only `VITE_`-prefixed string entries.
  * Anything unparseable is an empty environment — a workspace without the file
@@ -50,7 +47,6 @@ export function parseAppEnv(text) {
   }
   return env;
 }
-
 /** The app env recorded under `root`, or `{}` when the file is absent. */
 export function readAppEnv(root) {
   try {
@@ -59,12 +55,10 @@ export function readAppEnv(root) {
     return {};
   }
 }
-
 /** File values under the process environment: an explicit override wins. */
 export function mergeAppEnv(appEnv, processEnv) {
   return { ...appEnv, ...processEnv };
 }
-
 /**
  * Translate a child's `exit` `(code, signal)` into this process's exit status.
  *
@@ -81,12 +75,10 @@ export function exitStatusFromChild(code, signal) {
   }
   return code ?? 1;
 }
-
 /** The workspace root (this file lives in `<root>/scripts/`). */
 export function projectRoot() {
   return dirname(dirname(fileURLToPath(import.meta.url)));
 }
-
 /**
  * Whether `moduleUrl` is the script node was asked to run.
  *
@@ -103,7 +95,6 @@ export function isMainModule(moduleUrl) {
     return false;
   }
 }
-
 function main(argv) {
   const [command, ...args] = argv;
   if (!command) {
@@ -111,7 +102,12 @@ function main(argv) {
     process.exit(2);
   }
   const env = mergeAppEnv(readAppEnv(projectRoot()), process.env);
-  const child = spawn(command, args, { stdio: "inherit", env });
+  // Windows ships Vite as vite.cmd. spawn() without a shell does not resolve it.
+  const child = spawn(command, args, {
+    stdio: "inherit",
+    env,
+    shell: process.platform === "win32",
+  });
   // The dev server is long-running and is stopped by signalling this wrapper.
   for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
     process.on(signal, () => child.kill(signal));
@@ -119,11 +115,7 @@ function main(argv) {
   child.on("error", (err) => {
     console.error(`[with-app-env] failed to run ${command}:`, err?.message || err);
     process.exit(127);
-  });
-  child.on("exit", (code, signal) => {
-    process.exit(exitStatusFromChild(code, signal));
-  });
-}
+  });}
 
 if (isMainModule(import.meta.url)) {
   main(process.argv.slice(2));
