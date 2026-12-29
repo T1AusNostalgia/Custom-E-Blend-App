@@ -6,5 +6,6 @@ A free, installable Progressive Web App for tracking fuel logs, timing/tune note
 - **Logs & pump tracking:** Record fill-ups, tune/timing context, and station/pump reliability over time.
 - **Safe backups & sharing:** JSON imports **merge by default** (deduplicating vehicles, fills, and pump logs so shared data never wipes a garage), with a confirmed **Replace all** option for full restores.
 - **Multi-locale & hygiene:** Supports 8 locales and repairs legacy garbled `E51–E70` notes on load.
+- **Repo & feedback:** [Custom-E-Blend-App on GitHub](https://github.com/T1AusNostalgia/Custom-E-Blend-App) (open an issue for math edge cases, pump bugs, or translation tweaks).
 
 > Note: Calculations and octane/E% estimates are for planning only—verify fuel quality and calibration limits before pulling timing or boost. Because data lives locally in the browser, export JSON backups periodically.
