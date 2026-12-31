@@ -1,5 +1,5 @@
 ## FlexMix PWA
-https://flexmix.vercel.app/
+**Live App:** [flexmix.vercel.app](https://flexmix.vercel.app/) · **Repo:** [Custom-E-Blend-App](https://github.com/T1AusNostalgia/Custom-E-Blend-App)
 
 A free, installable Progressive Web App for tracking fuel logs, timing/tune notes, reliable pumps, and ethanol blends.
 
