@@ -1,5 +1,6 @@
 ## FlexMix PWA
 **Live App:** [flexmix.vercel.app](https://flexmix.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20App-flexmix.vercel.app-22c55e?style=for-the-badge)](https://flexmix.vercel.app/)
 
 A free, installable Progressive Web App for tracking fuel logs, timing/tune notes, reliable pumps, and ethanol blends.
 
