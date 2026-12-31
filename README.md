@@ -1,4 +1,5 @@
 ## FlexMix PWA
+https://flexmix.vercel.app/
 
 A free, installable Progressive Web App for tracking fuel logs, timing/tune notes, reliable pumps, and ethanol blends.
 
